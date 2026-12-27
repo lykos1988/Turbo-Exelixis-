@@ -299,4 +299,14 @@ var data={files:[file],title:'Αίτημα προσφοράς: '+v('s'),text:'Π
 function mail(){m.textContent='Στο email που ανοίγει, επισυνάψτε τη φωτογραφία.';send(e)}
 if(navigator.canShare&&navigator.canShare({files:[file]})){m.textContent='Επιλέξτε email και στείλτε προς '+to;try{navigator.clipboard.writeText(to).catch(function(){})}catch(x){}navigator.share(data).catch(function(x){if(x.name!=='AbortError')mail()})}else mail()}})();
 </script>
+<style>html.lock,html.lock body{height:100%;min-height:0!important;overflow:hidden;overscroll-behavior:none}html.lock body{touch-action:none}html.lock main{padding-bottom:0}</style>
+<script>
+(function(){var h=document.documentElement,home=document.getElementById('arxiki'),el=document.getElementById('turbo');
+function fit(){var on=!home.hidden;h.classList.toggle('lock',on);if(!on||document.body.classList.contains('intro'))return;scrollTo(0,0);el.style.removeProperty('height');
+var last=home.querySelector('a.btn.alt'),nav=document.querySelector('nav'),over=last.getBoundingClientRect().bottom-(nav.getBoundingClientRect().top-8);
+if(over>0)el.style.setProperty('height',Math.max(70,el.offsetHeight-over)+'px','important')}
+addEventListener('hashchange',fit);addEventListener('resize',fit);addEventListener('load',fit);
+new MutationObserver(fit).observe(document.body,{attributes:true,attributeFilter:['class']});
+document.addEventListener('touchmove',function(e){if(!home.hidden)e.preventDefault()},{passive:false});fit()})();
+</script>
 </body></html>
