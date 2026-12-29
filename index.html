@@ -9,11 +9,11 @@
 <meta name="claude:search" content="Εφαρμογή κινητού του καταστήματος Turbo Exelixis: υπηρεσίες, τουρμπίνες, αίτημα προσφοράς, τηλέφωνα και οδηγίες.">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Sofia+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--ink:#f7f5f0;--mute:#aaa7a0;--line:#2e2e34;--hot:#ffb21e;--heat:linear-gradient(100deg,#ffb21e,#ff7a18 55%,#e3261f);--weave:repeating-linear-gradient(45deg,#ffffff17 0 3px,transparent 3px 8px),repeating-linear-gradient(-45deg,#000000b0 0 4px,#ffffff0b 4px 8px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{box-sizing:border-box;color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--ink:#f7f5f0;--mute:#aaa7a0;--line:#2e2e34;--hot:#ffb21e;--heat:#ff8a1f;--weave:repeating-linear-gradient(45deg,#ffffff17 0 3px,transparent 3px 8px),repeating-linear-gradient(-45deg,#000000b0 0 4px,#ffffff0b 4px 8px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;min-height:100vh;background:#131315;color:var(--ink);font:17px/1.5 'Sofia Sans',system-ui,sans-serif}
 main{max-width:480px;margin:auto;padding:20px 18px 180px;overflow-x:clip}
-h1,h2{font-style:italic;text-transform:uppercase;letter-spacing:.02em}
-a.btn,button.btn{display:block;width:100%;text-align:center;padding:14px;margin:10px 0;border:1px solid transparent;border-radius:6px 22px;background:var(--heat);color:#140b00;font:700 17px 'Sofia Sans',sans-serif;text-decoration:none;box-shadow:0 8px 24px -6px #ff7a1873}
+h1,h2{font-style:normal;text-transform:none;letter-spacing:-.01em;line-height:1.15}
+a.btn,button.btn{display:block;width:100%;text-align:center;padding:14px;margin:10px 0;border:1px solid transparent;border-radius:12px;background:var(--heat);color:#140b00;font:700 17px 'Sofia Sans',sans-serif;text-decoration:none;box-shadow:none}
 a.btn.alt{background:var(--card);border-color:var(--line);color:var(--ink)}
 .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0}.item b{display:block}
 input,textarea,select{width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid #6b6b75;border-radius:14px}
@@ -21,10 +21,9 @@ nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-b
 nav a{flex:1;min-width:0;text-align:center;padding:10px 2px;color:var(--mute);text-decoration:none;font-weight:700;font-size:12px;border-top:3px solid transparent}
 nav a[aria-current]{color:var(--hot);border-color:var(--hot)}nav a[aria-current] svg{filter:drop-shadow(0 3px 5px #ff7a18)}
 nav svg{display:block;width:22px;height:22px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-items:center;margin:14px 0}
-.grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:148px;aspect-ratio:1;min-height:0;padding:14px;position:relative;isolation:isolate;border:0;border-radius:50%;color:#fff;text-align:center;text-decoration:none;font:800 18px/1.05 'Sofia Sans Condensed',sans-serif;box-shadow:0 6px 18px #000a;background:radial-gradient(circle,transparent 0 62%,#0000 63%),var(--weave),radial-gradient(circle,#1c1c20 0 62%,transparent 63%),conic-gradient(from 225deg,#ffb21e,#ff7a18 190deg,#e3261f 270deg,#333 0)}
-.grid a::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--weave) #1c1c20;z-index:-1}
-.grid i{font-size:30px;color:#ffb21e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.grid a{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:112px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:1.25}
+.grid i{font-style:normal;color:var(--hot)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 h1,h2{font-family:'Sofia Sans Condensed',sans-serif;line-height:1.05;margin:0 0 14px}h1{font-size:46px}h2{font-size:32px}
 .wheel{width:96px;height:96px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--ink) 0 14deg,transparent 40deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 13% 20%,#000 21%);mask:radial-gradient(circle,#000 12%,transparent 13% 20%,#000 21%);margin-bottom:16px}
@@ -59,7 +58,7 @@ section:not([hidden]):not(#arxiki){animation:shift .35s ease-out}@keyframes shif
 @media(prefers-reduced-motion:reduce){.intro #start,.intro.rev #turbo{animation:none}.go::after{display:none}}
 .intro #call{visibility:hidden}
 body #call{color:#140b00}
-#hero{position:relative;border-bottom:5px solid #e3261f}#hero img{width:100%;display:block}#hero figcaption{position:absolute;right:8px;top:6px;font-size:11px;background:#000a;color:#fff;padding:2px 6px}
+#hero{position:relative;border-bottom:1px solid var(--line);border-radius:14px;overflow:hidden}#hero img{width:100%;display:block}#hero figcaption{position:absolute;right:8px;top:6px;font-size:11px;background:#000a;color:#fff;padding:2px 6px}
 #arxiki>a.btn{font-size:20px;padding:16px}body:has(#arxiki:not([hidden])) #call{display:none}body:has(#arxiki:not([hidden])) main{padding-bottom:100px}
 @media(max-height:720px){#turbo{height:215px!important}.intro #turbo{top:calc(50% - 150px)!important}#arxiki h1,#sub{max-width:220px!important}#arxiki h1{margin:0 auto 6px}#arxiki>a.btn{padding:12px;margin:8px 0}}
 @media(max-height:620px){#turbo{height:155px!important}.intro #turbo{top:calc(50% - 120px)!important}#arxiki h1,#sub{max-width:175px!important}#arxiki>a.btn{padding:9px;margin:6px 0;font-size:17px}.chip{padding:3px 12px;font-size:14px}#start{width:112px!important;height:112px!important;font-size:21px!important}}
@@ -318,4 +317,5 @@ ring.style.setProperty('--p',power.toFixed(3));ring.style.opacity=bar.style.opac
 var sh=!calm&&power>.7?(power-.7)*12:0;el.style.translate=sh?((Math.random()-.5)*sh)+'px '+((Math.random()-.5)*sh)+'px':''};
 var l=document.getElementById('lines');addEventListener('hashchange',function(){l.classList.remove('go2');void l.offsetWidth;l.classList.add('go2')})})();
 </script>
+<style>#arxiki>a.btn::after{display:none}#lines{display:none}h2{font-size:26px}</style>
 </body></html>
