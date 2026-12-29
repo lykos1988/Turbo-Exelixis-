@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "gr.turboexelixis.app",
+        "sha256_cert_fingerprints": ["3F:31:D0:2C:2F:4F:C9:CF:B6:AC:92:53:14:FE:42:87:4D:7B:FB:62:99:5A:6B:56:1E:12:63:96:E4:D6:FF:98"]
+      }
+    }]
