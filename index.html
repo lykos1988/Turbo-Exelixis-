@@ -297,7 +297,7 @@ document.addEventListener('touchmove',function(e){if(!home.hidden)e.preventDefau
 #lines.go2{animation:speed .4s ease-out}@keyframes speed{0%{opacity:1;transform:translateX(100%)}100%{opacity:0;transform:translateX(-100%)}}
 #arxiki>a.btn:not(.alt){position:relative;overflow:hidden}#arxiki>a.btn:not(.alt)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,#0000,#fff9,#0000);animation:shine 3.2s infinite}@keyframes shine{40%,100%{left:130%}}
 #katastima:not([hidden]) .grid a{animation:lit .5s both}.grid a:nth-child(2){animation-delay:.1s!important}.grid a:nth-child(3){animation-delay:.2s!important}.grid a:nth-child(4){animation-delay:.3s!important}.grid a:nth-child(5){animation-delay:.4s!important}.grid a:nth-child(6){animation-delay:.5s!important}
-@keyframes lit{from{opacity:0;transform:scale(.7);filter:brightness(2.5)}}
+@keyframes lit{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){#lines{display:none}#arxiki>a.btn::after,.grid a{animation:none!important}}</style>
 <div id="lines" aria-hidden="true"></div>
 <script>
@@ -318,4 +318,12 @@ var sh=!calm&&power>.7?(power-.7)*12:0;el.style.translate=sh?((Math.random()-.5)
 var l=document.getElementById('lines');addEventListener('hashchange',function(){l.classList.remove('go2');void l.offsetWidth;l.classList.add('go2')})})();
 </script>
 <style>#arxiki>a.btn::after{display:none}#lines{display:none}h2{font-size:26px}</style>
+<style>@media(prefers-reduced-motion:no-preference){
+a.btn,button.btn,.grid a,label.item,.chip{transition:transform .15s ease,border-color .2s ease,filter .2s ease}
+a.btn:active,button.btn:active,.grid a:active,label.item:active,button.chip:active{transform:scale(.97)}
+section:not(#arxiki):not([hidden]) h2,section:not([hidden]) .item,.pipe li,.gal figure{animation:rise .4s ease both}
+nav a svg{transition:transform .2s ease}nav a[aria-current] svg{transform:translateY(-2px)}
+@keyframes rise{from{opacity:0;translate:0 8px}}}
+@media(hover:hover){.grid a:hover,label.item:hover{border-color:var(--hot)}a.btn:hover,button.btn:hover{filter:brightness(1.08)}}
+label.item:has(input:checked){border-color:var(--hot)}</style>
 </body></html>
